@@ -1,6 +1,5 @@
-# Add a comment at the top, then save#!/bin/bash
-git add element.sh
-git commit -m "refactor: add documentation comments"
+#!/bin/bash
+
 # PSQL variable for database queries
 PSQL="psql --username=freecodecamp --dbname=periodic_table -t --no-align -c"
 
@@ -16,7 +15,7 @@ then
     # Input is a number (atomic number)
     ELEMENT_DATA=$($PSQL "SELECT e.atomic_number, e.name, e.symbol, t.type, p.atomic_mass, p.melting_point_celsius, p.boiling_point_celsius FROM elements e INNER JOIN properties p ON e.atomic_number = p.atomic_number INNER JOIN types t ON p.type_id = t.type_id WHERE e.atomic_number = $INPUT")
   else
-    # Input is text (symbol or name) - handle case-insensitive matching
+    # Input is text (symbol or name)
     ELEMENT_DATA=$($PSQL "SELECT e.atomic_number, e.name, e.symbol, t.type, p.atomic_mass, p.melting_point_celsius, p.boiling_point_celsius FROM elements e INNER JOIN properties p ON e.atomic_number = p.atomic_number INNER JOIN types t ON p.type_id = t.type_id WHERE UPPER(e.symbol) = UPPER('$INPUT') OR UPPER(e.name) = UPPER('$INPUT')")
   fi
   
