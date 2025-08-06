@@ -1,5 +1,6 @@
-#!/bin/bash
-
+# Add a comment at the top, then save#!/bin/bash
+git add element.sh
+git commit -m "refactor: add documentation comments"
 # PSQL variable for database queries
 PSQL="psql --username=freecodecamp --dbname=periodic_table -t --no-align -c"
 
